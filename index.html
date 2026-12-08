@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WEVE tour prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1b24;--mut:#5d5a66;--line:#dcd9d2;--acc:#4f2683;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#151419;--card:#1f1d25;--ink:#eceaf2;--mut:#aaa6b5;--line:#37343f;--acc:#b794f4;--on:#17131f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{max-width:960px;margin:0 auto;padding:12px 16px}
+header{display:flex;gap:16px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+header strong{margin-right:auto}a{color:var(--acc)}
+h1{font-size:1.5rem;margin:.4em 0}h2{font-size:1.15rem}
+button{font:inherit;padding:7px 13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true],button[aria-current=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+img{max-width:100%;display:block;border-radius:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.mut,footer{color:var(--mut);font-size:.9rem}
+table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:5px 12px;text-align:left}
+</style>
+</head>
+<body>
+<header><strong>Western Engineering Virtual Explorer (prototype)</strong>
+<a href="#home">Buildings</a><a href="#text">Text version</a><a href="#counts">Usage counts</a></header>
+<main id="app" tabindex="-1"></main>
+<footer>Student project, SE3351 Team 26. Not an official Western University website. Views are screenshots of the team's Luanti block models.</footer>
+<script>
+const DEFAULT={"links": [{"label": "Western Engineering: future students (official site)", "url": "https://www.eng.uwo.ca/future-students", "kind": "recruit"}, {"label": "Western Engineering: programs (official site)", "url": "https://www.eng.uwo.ca/future-students/programs/index.html", "kind": "program"}], "buildings": {"teb": {"name": "Thompson Engineering Building", "short": "TEB", "views": [{"title": "Public entrance", "img": "images/view00.jpg", "alt": "Block model of the TEB front: a long grey facade with rows of windows and a central doorway."}, {"title": "Main corridor", "img": "images/view01.jpg", "alt": "A long grey corridor with ceiling lamps and glass-fronted rooms on the left."}, {"title": "Teaching-room doorway", "img": "images/view02.jpg", "alt": "An open doorway looking into a room with rows of desks."}, {"title": "Student study area", "img": "images/view03.jpg", "alt": "An open room with tables, seats, whiteboards and windows."}], "pois": [{"title": "Teaching Spaces", "img": "images/view04.jpg", "text": ["The Thompson Engineering Building (TEB) is a 2002 building with an area of 98,179 square feet.", "The doorway beside this point leads to a teaching room. Classes in TEB bring students together for lectures and tutorials."], "note": "Draft wording. Needs Communications approval."}, {"title": "Study Space", "img": "images/view03.jpg", "text": ["This open commons is a place for studying alone or in a group, with tables, seating and whiteboards."], "note": "Draft wording. Needs Recruitment or Communications approval."}, {"title": "Lab Learning", "img": "images/view01.jpg", "text": ["Hands-on lab work is part of learning Engineering. Western identifies TEB room 306 as the Human Biomechanics Laboratory.", "The glass-fronted rooms shown here are simplified example labs. The real laboratory interiors are not modelled, and no restricted details are shown."], "note": "Draft wording. Needs faculty approval."}]}, "seb": {"name": "Spencer Engineering Building", "short": "SEB", "views": [{"title": "Annex entrance", "img": "images/view05.jpg", "alt": "Block model of a red brick entrance with steps, a double door and windows."}, {"title": "Corridor", "img": "images/view07.jpg", "alt": "A brick corridor with white doors on both sides."}, {"title": "Classroom 1200 doorway", "img": "images/view06.jpg", "alt": "A dark wooden door set in a brick wall."}, {"title": "Study and gathering area", "img": "images/view08.jpg", "alt": "A brick room with wooden tables and chairs beside wide windows."}], "pois": [{"title": "Building Orientation", "img": "images/view05.jpg", "text": ["Welcome to Spencer Engineering Building.", "This point introduces the Annex entrance and the selected areas of the virtual tour."], "note": "Prototype wording, not approved."}, {"title": "Classroom Use", "img": "images/view06.jpg", "text": ["Classroom 1200 is represented by a doorway in the WEVE prototype.", "This point introduces teaching and learning spaces."], "note": "Prototype wording, not approved."}, {"title": "Student Activities", "img": "images/view08.jpg", "text": ["This area represents a student study and gathering space.", "This point introduces studying and collaboration."], "note": "Prototype wording, not approved."}]}, "aceb": {"name": "Amit Chakma Engineering Building", "short": "ACEB", "views": [{"title": "Atrium", "img": "images/view12.jpg", "alt": "A tall hall with ceiling lights and upper-floor balconies."}, {"title": "Engineering Gallery", "img": "images/view13.jpg", "alt": "A long gallery with white and yellow display blocks and a blue floor."}, {"title": "Classroom 1450", "img": "images/view14.jpg", "alt": "A classroom with rows of brown seats facing the front."}, {"title": "Second-floor study area", "img": "images/view15.jpg", "alt": "A study area with long tables, blue seats and a yellow information point."}], "pois": [{"title": "Learning (Classroom 1450)", "img": "images/view14.jpg", "text": ["Approved text has not been written yet. It will describe how Engineering students use teaching spaces such as classroom 1450."], "note": "Placeholder."}, {"title": "Collaboration (study area)", "img": "images/view15.jpg", "text": ["Approved text has not been written yet. It will describe how students study and work together in shared spaces."], "note": "Placeholder."}, {"title": "Design activities (Engineering Gallery)", "img": "images/view13.jpg", "text": ["Approved text has not been written yet. It will describe design activities and facilities connected to the Engineering Gallery."], "note": "Placeholder."}]}}};
+let D, LINKS;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const okImg=s=>/^images\/[\w-]+\.(jpg|jpeg|png)$/i.test(s);
+function clean(c){  // everything staff type is shown as plain text
+ const links=c.links.map(l=>{if(!/^https:\/\//.test(l.url))throw new Error('Links must start with https://');return [esc(l.label),esc(l.url),esc(l.kind)]});
+ const out={};
+ for(const [k,b] of Object.entries(c.buildings)){
+  const item=x=>{if(!okImg(x.img))throw new Error('Images must be .jpg or .png files in the images folder');return x};
+  out[k]={name:esc(b.name),short:esc(b.short),views:b.views.map(v=>({title:esc(item(v).title),img:v.img,alt:esc(v.alt)})),pois:b.pois.map(p=>({title:esc(item(p).title),img:p.img,text:p.text.map(esc),note:esc(p.note)}))};
+ }
+ return {out,links};
+}
+const KEY='weve-counts';let mem={};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||mem}catch(e){return mem}}
+function count(k){const c=load();c[k]=(c[k]||0)+1;mem=c;try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
+const app=document.getElementById('app');
+let S={b:null,v:0,guided:true,poi:null};
+const links=()=>'<ul>'+LINKS.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener" data-link="${l[2]}">${l[0]}</a></li>`).join('')+'</ul>';
+function home(){S.b=null;app.innerHTML='<h1>Choose a building</h1><div class="grid">'+Object.entries(D).map(([k,b])=>
+ `<div class="card"><img src="${b.views[0].img}" alt=""><h2>${b.name}</h2><button data-go="${k}">Tour ${b.short}</button></div>`).join('')+'</div>'+links()}
+function building(){const b=D[S.b],v=b.views[S.v],p=S.poi===null?null:b.pois[S.poi];
+ app.innerHTML=`<div class="row"><button data-go="home">All buildings</button></div><h1>${b.name}</h1>
+ <p id="loc" aria-live="polite"><b>${b.short}, view ${S.v+1} of ${b.views.length}: ${v.title}</b></p>
+ <img id="view" src="${v.img}" alt="${v.alt}">
+ <div class="row"><button data-act="prev" ${S.v===0?'disabled':''}>Previous view</button><button data-act="next" ${S.v===b.views.length-1?'disabled':''}>Next view</button><button data-act="restart">Restart tour</button>
+ <button data-act="guided" aria-pressed="${S.guided}">Guided route</button><button data-act="free" aria-pressed="${!S.guided}">Free exploration</button></div>
+ ${S.guided?'<p class="mut">Guided route: use Next and Previous.</p>':'<div class="row">'+b.views.map((x,i)=>`<button data-view="${i}" aria-current="${i===S.v}">${x.title}</button>`).join('')+'</div>'}
+ <h2>Information points</h2><div class="row">${b.pois.map((x,i)=>`<button data-poi="${i}" aria-pressed="${i===S.poi}">${x.title}</button>`).join('')}</div>
+ ${p?`<section class="card" id="poi"><h2 tabindex="-1">${p.title}</h2><img src="${p.img}" alt="${b.short}: ${p.title}">${p.text.map(t=>`<p>${t}</p>`).join('')}<p class="mut">${p.note}</p>${links()}<button data-act="close">Close</button></section>`:''}`}
+function text(){S.b=null;app.innerHTML='<h1>Text version</h1><p>All buildings, routes and information points without images.</p>'+Object.values(D).map(b=>
+ `<section><h2>${b.name} (${b.short})</h2><p>Route, in order; each step can be walked in either direction:</p><ol>${b.views.map(v=>`<li><b>${v.title}.</b> ${v.alt}</li>`).join('')}</ol>${b.pois.map(p=>`<h3>${p.title}</h3>${p.text.map(t=>`<p>${t}</p>`).join('')}<p class="mut">${p.note}</p>`).join('')}</section>`).join('')+'<h2>Official links</h2>'+links()}
+function counts(){S.b=null;const c=load();const rows=Object.entries(c).sort();
+ app.innerHTML=`<h1>Usage counts</h1><p>Totals for this browser only. No names, accounts or identifiers are recorded, and nothing is sent to a server.</p>
+ <table><tr><th>Event</th><th>Total</th></tr>${rows.map(([k,n])=>`<tr><td>${k}</td><td>${n}</td></tr>`).join('')||'<tr><td colspan="2">No events yet</td></tr>'}</table><div class="row"><button data-act="reset">Reset counts</button></div>`}
+function enter(k){S={b:k,v:0,guided:true,poi:null};count('visit '+D[k].short);building()}
+function route(){const h=location.hash.slice(1);if(D[h])enter(h);else if(h==='text')text();else if(h==='counts')counts();else home();window.scrollTo(0,0)}
+function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-link]');if(a){count('link '+a.dataset.link);return}
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.go){go(d.go);return}
+ if(d.act==='reset'){mem={};try{localStorage.removeItem(KEY)}catch(x){}counts();return}
+ if(d.view!==undefined)S.v=+d.view;
+ if(d.poi!==undefined){S.poi=+d.poi;count('POI '+D[S.b].short+' '+D[S.b].pois[S.poi].title)}
+ if(d.act==='prev')S.v--;if(d.act==='next')S.v++;if(d.act==='restart'){S.v=0;S.poi=null;S.guided=true}
+ if(d.act==='guided')S.guided=true;if(d.act==='free')S.guided=false;if(d.act==='close')S.poi=null;
+ building();
+ if(d.poi!==undefined){const h=document.querySelector('#poi h2');h.focus()}
+ else{const q=Object.entries(d).map(([k,v])=>`[data-${k}="${v}"]`)[0];const n=q&&app.querySelector(q);if(n&&!n.disabled)n.focus();else app.focus({preventScroll:true})}});
+async function start(){
+ let r;
+ try{const res=await fetch('content.json',{cache:'no-store'});if(!res.ok)throw new Error('content.json not found');r=clean(await res.json())}
+ catch(e){r=clean(DEFAULT);const w=document.createElement('p');w.setAttribute('role','alert');w.textContent='Showing the original content: the edited file could not be used ('+e.message+').';app.before(w)}
+ D=r.out;LINKS=r.links;addEventListener('hashchange',route);route();
+}
+start();
+</script>
+</body>
+</html>
