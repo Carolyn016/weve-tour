@@ -141,9 +141,9 @@
           "alt": "A classroom with rows of brown seats facing the front."
         },
         {
-          "title": "Second-floor study area",
-          "img": "images/view15.jpg",
-          "alt": "A study area with long tables, blue seats and a yellow information point."
+          "title": "Engineering Gallery, second angle",
+          "img": "images/view16.jpg",
+          "alt": "The gallery from another angle, with purple wall panels on the left, grey display blocks and a yellow information point in the middle, and stairs on the right."
         }
       ],
       "pois": [
@@ -151,25 +151,28 @@
           "title": "Learning (Classroom 1450)",
           "img": "images/view14.jpg",
           "text": [
-            "Approved text has not been written yet. It will describe how Engineering students use teaching spaces such as classroom 1450."
+            "The Amit Chakma Engineering Building includes tiered classrooms, which are key spaces for delivering Western’s Integrated Engineering curriculum.",
+            "This view is a simplified model of classroom 1450."
           ],
-          "note": "Placeholder."
+          "note": "Draft wording based on Western Engineering’s building page. Needs approval."
         },
         {
-          "title": "Collaboration (study area)",
-          "img": "images/view15.jpg",
+          "title": "Collaboration (Engineering Gallery)",
+          "img": "images/view16.jpg",
           "text": [
-            "Approved text has not been written yet. It will describe how students study and work together in shared spaces."
+            "Engineering students often work in groups. The building has lounge areas for eating, socializing and group work, and flexible meeting spaces for course or extracurricular projects and presentation practice.",
+            "This view shows the gallery in the ACEB model from a second angle."
           ],
-          "note": "Placeholder."
+          "note": "Draft wording based on Western Engineering’s building page. Needs approval."
         },
         {
           "title": "Design activities (Engineering Gallery)",
           "img": "images/view13.jpg",
           "text": [
-            "Approved text has not been written yet. It will describe design activities and facilities connected to the Engineering Gallery."
+            "The Engineering Galleries are light-filled spaces on levels one and two, running the length of the building, where students can gather and work together.",
+            "The building also has a large fabrication space for prototyping and for design course projects."
           ],
-          "note": "Placeholder."
+          "note": "Draft wording based on Western Engineering’s building page. Needs approval."
         }
       ]
     }
